@@ -55,7 +55,7 @@ The origin also requires its gateway secret, but RapidAPI injects that for you. 
   "match_count": 7,
   "screened_against": {
     "entities": 32390,
-    "built_at_utc": "2026-11-28T00:10:25Z",
+    "built_at_utc": "2026-11-28T22:30:16Z",
     "index_version": "2026-11-27T1123Z-079e600f"
   },
   "rules_version": "sanctions-2026.11",
