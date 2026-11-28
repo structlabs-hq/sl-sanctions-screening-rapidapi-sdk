@@ -1,0 +1,100 @@
+{
+  "name": "Global Sanctions Screening API - client examples",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b1000000-0000-4000-8000-000000000001",
+      "name": "When clicking Test workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-560, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://global-sanctions-screening-api.p.rapidapi.com/v1/lists",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "global-sanctions-screening-api.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      },
+      "id": "b1000000-0000-4000-8000-000000000002",
+      "name": "Snapshot metadata",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-340, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://global-sanctions-screening-api.p.rapidapi.com/v1/screen",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "global-sanctions-screening-api.p.rapidapi.com"
+            },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"Viktor Vekselberg\",\n  \"threshold\": 85,\n  \"limit\": 2\n}",
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      },
+      "id": "b1000000-0000-4000-8000-000000000003",
+      "name": "Screen one name",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-120, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://global-sanctions-screening-api.p.rapidapi.com/v1/screen/batch",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "global-sanctions-screening-api.p.rapidapi.com"
+            },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"items\": [\n    { \"id\": \"a\", \"name\": \"Viktor Vekselberg\" },\n    { \"id\": \"b\", \"name\": \"Ivan Petrov\" }\n  ],\n  \"profile\": \"detail\",\n  \"options\": { \"max_matches\": 2 }\n}",
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      },
+      "id": "b1000000-0000-4000-8000-000000000004",
+      "name": "Batch detail",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [100, 300]
+    }
+  ],
+  "connections": {
+    "When clicking Test workflow": {
+      "main": [[{ "node": "Snapshot metadata", "type": "main", "index": 0 }]]
+    },
+    "Snapshot metadata": {
+      "main": [[{ "node": "Screen one name", "type": "main", "index": 0 }]]
+    },
+    "Screen one name": {
+      "main": [[{ "node": "Batch detail", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}
